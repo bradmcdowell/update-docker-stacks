@@ -9,7 +9,7 @@
 #
 # Optional environment overrides:
 #   LOG_DIR             Directory for the daily log files (default: <script dir>/logs)
-#   LOG_RETENTION_DAYS  Days of log files to keep, including today (default: 5)
+#   LOG_RETENTION_DAYS  Days of log files to keep, including today (default: 10)
 #   LOG_ENVIRONMENT   Value of the "environment" field (default: PROD)
 #   LOG_SERVICE_NAME  Value of the "serviceName" field (default: update-docker-stacks-<host>)
 #   TRACE_ID          Reuse an existing trace id (e.g. when called from another job)
@@ -20,7 +20,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 LOG_DIR="${LOG_DIR:-${SCRIPT_DIR}/logs}"
 LOG_PREFIX="stack_updates-"
 LOG_SUFFIX=".json.log"
-LOG_RETENTION_DAYS="${LOG_RETENTION_DAYS:-5}"
+LOG_RETENTION_DAYS="${LOG_RETENTION_DAYS:-10}"
 LOG_FILE="${LOG_DIR}/${LOG_PREFIX}$(date +%F)${LOG_SUFFIX}"
 
 PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
